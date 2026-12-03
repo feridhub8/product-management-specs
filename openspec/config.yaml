@@ -17,7 +17,9 @@ context: |
   Stack: Java 21, Spring Boot 4, Gradle with Groovy DSL, MapStruct, Lombok.
   Packages are layer-based; base package com.productmanagement.ms.<service>.
   Database: PostgreSQL, one database per service. One server for dev and prod;
-  dev databases carry a Dev suffix.
+  dev databases carry a Dev suffix. Liquibase manages each service's database schema.
+  Infrastructure tools live in product-management-infrastructure: PostgreSQL 18 (host port
+  5432). Each service's databases are created by that service's own change.
   Inter-service communication: Kafka only (asynchronous). No synchronous service-to-service calls.
   GitHub: public repositories, created by the assistant with gh after per-repo approval.
   Environments: local, dev, prod.

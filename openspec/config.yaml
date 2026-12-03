@@ -20,6 +20,16 @@ context: |
   dev databases carry a Dev suffix.
   Inter-service communication: Kafka only (asynchronous). No synchronous service-to-service calls.
   GitHub: public repositories, created by the assistant with gh after per-repo approval.
+  Environments: local, dev, prod.
+  - local runs outside Docker (./gradlew bootRun, or an IDE) with Spring profile local.
+  - dev runs in Docker (docker-compose.dev.yml) with Spring profile dev.
+  - prod runs in Docker (docker-compose.yml) with no Spring profile; settings without a
+    profile must be safe for production.
+  - local and dev both use the Dev databases.
+  Host ports follow 9<env>0<service>: env 0 local, 1 dev, 2 prod; service 0 api-gateway,
+  1 ms-catalog, 2 ms-inventory, 3 ms-order, 4 ms-auth (ms-catalog: 9001, 9101, 9201).
+  Inside containers services listen on 8080. Infrastructure tools whose default port
+  collides with this scheme (for example 9000, 9100, 9200) get a different host port.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

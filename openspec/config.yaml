@@ -1,0 +1,44 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+context: |
+  Project prefix: product-management. Local folder: ~/Desktop/ProductManagement/.
+  This repo (product-management-specs) holds OpenSpec for all repos of the project.
+  Services: ms-catalog, ms-inventory, ms-order, ms-auth (own auth service, JWT),
+  plus an API gateway on Spring Cloud Gateway. Start with ms-catalog.
+  Code repos are named product-management-<service> (for example product-management-ms-catalog).
+  Stack: Java 21, Spring Boot 4, Gradle with Groovy DSL, MapStruct, Lombok.
+  Packages are layer-based; base package com.productmanagement.ms.<service>.
+  Database: PostgreSQL, one database per service. One server for dev and prod;
+  dev databases carry a Dev suffix.
+  Inter-service communication: Kafka only (asynchronous). No synchronous service-to-service calls.
+  GitHub: public repositories, created by the assistant with gh after per-repo approval.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

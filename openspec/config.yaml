@@ -19,7 +19,10 @@ context: |
   Database: PostgreSQL, one database per service. One server for dev and prod;
   dev databases carry a Dev suffix. Liquibase manages each service's database schema.
   Infrastructure tools live in product-management-infrastructure: PostgreSQL 18 (host port
-  5432). Each service's databases are created by that service's own change.
+  5432). Each service's databases are created by that service's own change: databases
+  <service> (prod) and <service>Dev (dev, local), each owned by a login role of the same
+  name that can connect only to its own database, created by postgres-init in
+  product-management-infrastructure.
   Inter-service communication: Kafka only (asynchronous). No synchronous service-to-service calls.
   GitHub: public repositories, created by the assistant with gh after per-repo approval.
   Environments: local, dev, prod.

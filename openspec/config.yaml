@@ -36,8 +36,9 @@ context: |
   Inside containers services listen on 8080. Infrastructure tools whose default port
   collides with this scheme (for example 9000, 9100, 9200) get a different host port.
   API docs: only what springdoc derives from the code (paths, parameters, request and
-  response types); no @Operation or @ApiResponse annotations. This overrides the global
-  rule on documenting each endpoint, for this project only.
+  response types); no @Operation or @ApiResponse annotations. Allowed: one global
+  configuration class for the security scheme, and @ParameterObject on Pageable.
+  This overrides the global rule on documenting each endpoint, for this project only.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
